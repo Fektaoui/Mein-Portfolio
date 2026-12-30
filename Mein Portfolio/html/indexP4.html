@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Projekt - Fektaoui</title>
+        <link rel="stylesheet" href="../css/style2.css">
+        <link rel="icon" href="../icon/project.png">
+    </head>
+    <body>
+        <h1>Jeu de Quiz</h1>
+        <video controls><source src="../video/Jeu de Quiz.mp4" type="video/mp4"></video>
+        <textarea>
+            #include &lsaquo;stdio.h&rsaquo;
+            #include &lsaquo;stdlib.h&rsaquo;
+            
+            int main()
+            {
+                int i;
+                int ans, point=0;
+            
+                printf(" Welcome to the Game\n");
+                printf(" >>> Press 7 to start the game\n");
+                printf(" >>> Press 0 to quit the game\n");
+                scanf("%d",&i);
+            
+                if(i=7){
+                    printf(" The game has started\n\n");
+                }else if(i=0){
+                    printf(" The game has ended\n\n");
+                }else{
+                    printf(" Invalid!!!\n\n");
+                }
+            
+                if(i=7){
+                    printf(" 1) What is the capital of France?\n");
+                    printf(" 1. London\n");
+                    printf(" 2. Paris\n");
+                    printf(" 3. Rome\n");
+                    printf(" 4. Madrid\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==2){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 2) How many days are there in a week?\n");
+                    printf(" 1. Five\n");
+                    printf(" 2. Six\n");
+                    printf(" 3. Seven\n");
+                    printf(" 4. Eight\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+        
+                    if(ans==3){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 3) Which planet is know as the Red Planet?\n");
+                    printf(" 1. Venus\n");
+                    printf(" 2. Mars\n");
+                    printf(" 3. Jupiter\n");
+                    printf(" 4. Saturn\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==2){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 4) What is the largest ocean in the world?\n");
+                    printf(" 1. Atlantic Ocean\n");
+                    printf(" 2. Indian Ocean\n");
+                    printf(" 3. Arctic Ocean\n");
+                    printf(" 4. Pacific Ocean\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==4){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 5) Which animal is known as the King of the Jungle?\n");
+                    printf(" 1. Tiger\n");
+                    printf(" 2. Elephant\n");
+                    printf(" 3. Lion\n");
+                    printf(" 4. Giraffe\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==3){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 6) How many colors are there in a rainbow?\n");
+                    printf(" 1. Five\n");
+                    printf(" 2. Six\n");
+                    printf(" 3. Seven\n");
+                    printf(" 4. Eight\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==3){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 7) Who wrote Romeo and Juliet?\n");
+                    printf(" 1. Charles Dickens\n");
+                    printf(" 2. William Shakespeare\n");
+                    printf(" 3. Mark Twain\n");
+                    printf(" 4. J.K. Rowling\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==2){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 8) What is the chemical symbol for water?\n");
+                    printf(" 1. CO2\n");
+                    printf(" 2. O2\n");
+                    printf(" 3. H2O\n");
+                    printf(" 4. NaCl\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==3){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 9) Which country is famous for the pyramids of Giza?\n");
+                    printf(" 1. Greece\n");
+                    printf(" 2. Egypt\n");
+                    printf(" 3. Mexico\n");
+                    printf(" 4. India\n\n");
+            
+                    printf(" Enter your answer: ");<
+                    scanf("%d",&ans);
+            
+                    if(ans==2){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" 10) What is the fastest land animal?\n");
+                    printf(" 1. Lion\n");
+                    printf(" 2. Horse\n");
+                    printf(" 3. Cheetah\n");
+                    printf(" 4. Leopard\n\n");
+            
+                    printf(" Enter your answer: ");
+                    scanf("%d",&ans);
+            
+                    if(ans==3){
+                        printf(" Correct Answer!!!\n\n");
+                        point+=1;
+                    }else{
+                        printf(" Wrong Answer!!!\n\n");
+                    }
+            
+                    printf(" You have scored %d points\n",point);
+                }
+                return 0;
+            }
+        </textarea>
+    </body>
+</html>
