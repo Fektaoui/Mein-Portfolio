@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Projekt - Fektaoui</title>
+        <link rel="stylesheet" href="../css/style2.css">
+        <link rel="icon" href="../icon/project.png">
+    </head>
+    <body>
+        <h1>Carnet d'Adresses</h1>
+        <video controls><source src="../video/Carnet d'Adresses.mp4" type="video/mp4"></video>
+        <textarea>
+            #include &lsaquo;stdio.h&rsaquo;
+            #include &lsaquo;stdlib.h&rsaquo;
+            #include &lsaquo;string.h&rsaquo;
+                
+            #define TAILLE_INITIALE 2
+                
+            typedef struct {
+                char nom[50];
+                char prenom[50];
+                char telephone[20];
+                char email[50];
+            } Contact;
+                
+            void afficher_menu();
+            void ajouter_contact(Contact** carnet, int* nb_contacts, int* taille_max);
+            void supprimer_contact(Contact* carnet, int* nb_contacts);
+            void rechercher_contact(Contact* carnet, int nb_contacts);
+            void trier_contacts(Contact* carnet, int nb_contacts);
+            void afficher_contacts(Contact* carnet, int nb_contacts);
+            void sauvegarder_contacts(Contact* carnet, int nb_contacts);
+                
+            int main() {
+                int choix;
+                int nb_contacts = 0;
+                int taille_max = TAILLE_INITIALE;
+                Contact* carnet = malloc(taille_max * sizeof(Contact));
+                
+                if (carnet == NULL) {
+                    printf(" Erreur d'allocation m%cmoire\n",130);
+                    return 1;
+                }
+                
+                do {
+                    afficher_menu();
+                    printf(" Choisissez une option: ");
+                    scanf("%d", &choix);
+                    getchar();          // Pour &eacute;viter les probl&egrave;mes avec l'entr&eacute;e du caract&egrave;re de retour.
+                
+                    switch (choix) {
+                        case 1:
+                            ajouter_contact(&carnet, &nb_contacts, &taille_max);
+                            break;
+                        case 2:
+                            supprimer_contact(carnet, &nb_contacts);
+                            break;
+                        case 3:
+                            rechercher_contact(carnet, nb_contacts);
+                            break;
+                        case 4:
+                            trier_contacts(carnet, nb_contacts);
+                            break;
+                        case 5:
+                            afficher_contacts(carnet, nb_contacts);
+                            break;
+                        case 6:
+                            sauvegarder_contacts(carnet, nb_contacts);
+                            break;
+                        case 0:
+                            printf(" Au revoir!\n");
+                            break;
+                        default:
+                            printf(" Option invalide\n");
+                            break;
+                        }
+                } while (choix != 0);
+                
+                free(carnet);
+                return 0;
+            }
+                
+            void afficher_menu() {
+                printf(" ------------------MENU------------------\n");
+                printf(" 1: Ajouter un contact\n");
+                printf(" 2: Supprimer un contact\n");
+                printf(" 3: Rechercher un contact par nom\n");
+                printf(" 4: Trier les contacts par nom\n");
+                printf(" 5: Afficher tous les contacts\n");
+                printf(" 6: Sauvegarder les contacts dans un fichier\n");
+                printf(" 0: Quitter le programme\n");
+                printf(" -----------------------------------------\n");
+            }
+                
+            void ajouter_contact(Contact** carnet, int* nb_contacts, int* taille_max) {
+                if (*nb_contacts == *taille_max) {
+                    *taille_max *= 2;
+                    *carnet = realloc(*carnet, *taille_max * sizeof(Contact));
+                    if (*carnet == NULL) {
+                            printf(" Erreur de r%callocation m%cmoire\n",130,130);
+                            exit(1);
+                    }
+                }
+                
+                printf(" Nom : ");
+                fgets((*carnet)[*nb_contacts].nom, 50, stdin);
+                (*carnet)[*nb_contacts].nom[strcspn((*carnet)[*nb_contacts].nom, "\n")] = 0;          // Supprimer le '\n'
+                
+                printf(" Pr%cnom : ",130);
+                fgets((*carnet)[*nb_contacts].prenom, 50, stdin);
+                (*carnet)[*nb_contacts].prenom[strcspn((*carnet)[*nb_contacts].prenom, "\n")] = 0;
+                
+                printf(" T%cl%cphone : ",130,130);
+                fgets((*carnet)[*nb_contacts].telephone, 20, stdin);
+                (*carnet)[*nb_contacts].telephone[strcspn((*carnet)[*nb_contacts].telephone, "\n")] = 0;
+                
+                printf(" Email : ");
+                fgets((*carnet)[*nb_contacts].email, 50, stdin);
+                (*carnet)[*nb_contacts].email[strcspn((*carnet)[*nb_contacts].email, "\n")] = 0;
+                
+                (*nb_contacts)++;
+                printf(" Contact ajout%c avec succ%cs !\n",130,138);
+            }
+                
+            void supprimer_contact(Contact* carnet, int* nb_contacts) {
+                char nom[50];
+                printf(" Nom du contact %c supprimer : ",133);
+                fgets(nom, 50, stdin);
+                nom[strcspn(nom, "\n")] = 0;
+                
+                int trouve = 0;
+                for (int i = 0; i < *nb_contacts; i++) {
+                    if (strcmp(carnet[i].nom, nom) == 0) {
+                        trouve = 1;
+                        for (int j = i; j < *nb_contacts - 1; j++) {
+                            carnet[j] = carnet[j + 1];
+                        }
+                        (*nb_contacts)--;
+                        printf(" Contact supprim%c avec succ%cs !\n",130,138);
+                        break;
+                    }
+                }
+                
+                if (!trouve) {
+                    printf(" Contact non trouv%c.\n",130);
+                }
+            }
+                
+            void rechercher_contact(Contact* carnet, int nb_contacts) {
+                char nom[50];
+                printf(" Nom du contact %c rechercher : ",133);
+                fgets(nom, 50, stdin);
+                nom[strcspn(nom, "\n")] = 0;
+                
+                for (int i = 0; i < nb_contacts; i++) {
+                    if (strcmp(carnet[i].nom, nom) == 0) {
+                        printf(" Nom : %s\n Pr%cnom : %s\n T%cl%cphone : %s\n Email : %s\n",carnet[i].nom, 130, carnet[i].prenom, 130, 130, 
+                        carnet[i].telephone, carnet[i].email);
+                        return;
+                    }
+                }
+                
+                printf(" Contact non trouv%c.\n",130);
+            }
+                
+            void trier_contacts(Contact* carnet, int nb_contacts) {
+                for (int i = 0; i < nb_contacts - 1; i++) {
+                    int min_idx = i;
+                    for (int j = i + 1; j < nb_contacts; j++) {
+                        if (strcmp(carnet[j].nom, carnet[min_idx].nom) < 0) {
+                            min_idx = j;
+                        }
+                    }
+                
+                    if (min_idx != i) {
+                        Contact temp = carnet[i];
+                        carnet[i] = carnet[min_idx];
+                        carnet[min_idx] = temp;
+                    }
+                }
+                
+                printf(" Contacts tri%cs avec succ%cs.\n",130,138);
+            }
+                
+            void afficher_contacts(Contact* carnet, int nb_contacts) {
+                if (nb_contacts == 0) {
+                        printf(" Aucun contact %c afficher.\n",133);
+                } else {
+                    for (int i = 0; i < nb_contacts; i++) {
+                        printf(" Nom : %s,\t Pr%cnom : %s,\t T%cl%cphone : %s,\t Email : %s\n",carnet[i].nom, 130, carnet[i].prenom, 130, 130,
+                         carnet[i].telephone, carnet[i].email);
+                    }
+                }
+            }
+                
+            void sauvegarder_contacts(Contact* carnet, int nb_contacts) {
+                char nom_fichier[50];
+                printf(" Nom du fichier de sauvegarde : ");
+                fgets(nom_fichier, 50, stdin);
+                nom_fichier[strcspn(nom_fichier, "\n")] = 0;
+                
+                FILE* fichier = fopen(nom_fichier, "w");
+                if (fichier == NULL) {
+                    printf(" Erreur lors de l'ouverture du fichier.\n");
+                    return;
+                }
+                
+                for (int i = 0; i < nb_contacts; i++) {
+                    fprintf(fichier, "%s,%s,%s,%s\n", carnet[i].nom, carnet[i].prenom, carnet[i].telephone, carnet[i].email);
+                }
+                
+                fclose(fichier);
+                printf(" Contacts sauvegard%cs avec succ%cs dans le fichier %s.\n",130, 138, nom_fichier);
+            }
+        </textarea>
+    </body>
+</html>
